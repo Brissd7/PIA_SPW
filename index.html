@@ -1,0 +1,404 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fundación Speedwagon | Operaciones Globales</title>
+    <style>
+        /* --- ESTILOS GENERALES --- */
+        body {
+            font-family: "Trebuchet MS", Arial, Helvetica, sans-serif;
+            background-color: #f4f6f9;
+            color: #1a1a1a;
+            margin: 0;
+            padding: 0;
+            scroll-behavior: smooth;
+        }
+
+        h1, h2, h3 {
+            color: #0b3d91;
+        }
+
+        /* --- MENÚ DE NAVEGACIÓN --- */
+        nav {
+            background-color: #0b3d91;
+            position: fixed;
+            top: 0;
+            width: 100%;
+            z-index: 1000;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.3);
+        }
+
+        nav ul {
+            list-style-type: none;
+            margin: 0;
+            padding: 0;
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        nav li a {
+            display: block;
+            padding: 16px 25px;
+            color: #fff;
+            text-decoration: none;
+            font-weight: bold;
+            transition: all 0.3s ease;
+        }
+
+        /* Pseudo-clases (LoVe HAte) */
+        nav li a:link { color: #e0e0e0; }
+        nav li a:visited { color: #cccccc; }
+        nav li a:hover {
+            background-color: #fbbc05; 
+            color: #0b3d91;
+            border-bottom: 3px solid #fff;
+        }
+        nav li a:active {
+            background-color: #d49a00;
+        }
+
+        /* --- CONTENEDOR PRINCIPAL --- */
+        .container {
+            width: 85%;
+            max-width: 1200px;
+            margin: 100px auto 40px auto;
+            background-color: #fff;
+            padding: 40px;
+            border-radius: 8px;
+            box-shadow: 0 0 20px rgba(0,0,0,0.1);
+        }
+
+        /* --- BANNER PRINCIPAL --- */
+        .banner-img {
+            width: 100%;
+            height: 350px;
+            object-fit: cover;
+            border-radius: 8px;
+            margin-bottom: 20px;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+        }
+
+        /* --- EFECTO HOVER AVANZADO (CÓDIGO SECRETO) --- */
+        .classified-box {
+            background-color: #ffebee;
+            border: 2px dashed #d32f2f;
+            padding: 20px;
+            margin: 30px 0;
+            text-align: center;
+            cursor: pointer;
+            transition: background-color 0.3s;
+        }
+
+        .classified-box:hover {
+            background-color: #ffcdd2;
+        }
+
+        .classified-content {
+            display: none; 
+            background-color: #d32f2f;
+            color: white;
+            padding: 15px;
+            margin-top: 15px;
+            border-radius: 5px;
+            font-weight: bold;
+            letter-spacing: 1px;
+        }
+
+        .classified-box:hover .classified-content {
+            display: block;
+        }
+
+        /* --- GALERÍA DE SEDES (Tarjetas) --- */
+        .gallery {
+            display: flex;
+            gap: 20px;
+            flex-wrap: wrap;
+            margin: 30px 0;
+        }
+
+        .card {
+            flex: 1;
+            min-width: 250px;
+            background-color: #f9f9fa;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            padding: 15px;
+            text-align: center;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+            transition: transform 0.3s ease;
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 16px rgba(0,0,0,0.2);
+        }
+
+        .card img {
+            width: 100%;
+            height: 180px;
+            object-fit: cover;
+            border-radius: 4px;
+            margin-bottom: 10px;
+        }
+
+        .card h3 {
+            margin: 10px 0 5px 0;
+            font-size: 1.1em;
+        }
+
+        .card p {
+            font-size: 0.9em;
+            color: #555;
+            margin: 0;
+        }
+
+        /* --- TABLA CORPORATIVA --- */
+        table {
+            border-collapse: collapse;
+            width: 100%;
+            margin-bottom: 30px;
+            border: 2px solid #0b3d91;
+        }
+
+        th, td {
+            border: 1px solid #ccc;
+            padding: 12px;
+            text-align: left;
+        }
+
+        th {
+            background-color: #0b3d91;
+            color: white;
+            text-transform: uppercase;
+        }
+
+        tr:nth-child(even) { background-color: #eef2f5; }
+        tr:hover { background-color: #d1e4f9; }
+
+        /* --- FORMULARIO DE REPORTE --- */
+        fieldset {
+            border: 2px solid #0b3d91;
+            border-radius: 5px;
+            margin-bottom: 20px;
+            padding: 20px;
+            background-color: #fcfcfc;
+        }
+
+        legend {
+            font-weight: bold;
+            color: #0b3d91;
+            padding: 0 10px;
+            font-size: 1.1em;
+        }
+
+        input[type="text"], input[type="email"], textarea {
+            width: 100%;
+            padding: 10px;
+            margin: 5px 0 15px 0;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+            box-sizing: border-box;
+            font-family: inherit;
+        }
+
+        input[type="submit"] {
+            background-color: #0b3d91;
+            color: white;
+            padding: 14px 20px;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            font-weight: bold;
+            font-size: 16px;
+            width: 100%;
+            transition: all 0.3s;
+        }
+
+        input[type="submit"]:hover {
+            background-color: #fbbc05;
+            color: #0b3d91;
+        }
+
+        /* --- FOOTER --- */
+        footer {
+            text-align: center;
+            padding: 25px;
+            background-color: #1a1a1a;
+            color: #fff;
+            margin-top: 40px;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- MENÚ DE NAVEGACIÓN -->
+    <nav>
+        <ul>
+            <li><a href="#inicio">Inicio</a></li>
+            <li><a href="#historia">Historial Operativo</a></li>
+            <li><a href="#sedes">Zonas de Operación</a></li>
+            <li><a href="#divisiones">Divisiones</a></li>
+            <li><a href="#reporte">Reportar Incidente</a></li>
+        </ul>
+    </nav>
+
+    <!-- CONTENIDO DE LA PÁGINA -->
+    <div class="container">
+
+        <!-- SECCIÓN: INICIO -->
+        <section id="inicio">
+            <h1>Fundación Speedwagon</h1>
+            <h3 style="color: #666; margin-top: -15px;">Innovación Científica, Medicina Avanzada y Seguridad Global</h3>
+            <img src="https://images.unsplash.com/photo-1581594693702-fbdc51b2763b?q=80&w=1200&auto=format&fit=crop" alt="Laboratorio de alta tecnología" class="banner-img">
+            <p>La <b>Fundación Speedwagon (SPW)</b> es una organización internacional financiada originalmente por la riqueza petrolera de Robert E. O. Speedwagon. Oficialmente, nuestra misión es el avance de la investigación médica, la conservación del medio ambiente y el desarrollo tecnológico de vanguardia. Extraoficialmente, operamos como la principal línea de apoyo e investigación para fenómenos anómalos, históricos y sobrenaturales a nivel global.</p>
+        </section>
+
+        <!-- SECCIÓN SECRETA (Efecto Hover) -->
+        <div class="classified-box">
+            <span>⚠️ <b>Área Restringida [NIVEL 5]:</b> Desplaza el cursor sobre este cuadro para decodificar el mandato central.</span>
+            <div class="classified-content">
+                DIRECTIVA SECRETA OMEGA: La Fundación SPW provee soporte financiero, médico y de inteligencia táctica a la Familia Joestar. Nuestra prioridad máxima es la contención de amenazas relacionadas con Máscaras de Piedra, Hombres del Pilar, Flechas Creadoras y Usuarios de Stand hostiles. El incumplimiento de la confidencialidad resultará en terminación inmediata.
+            </div>
+        </div>
+
+        <!-- SECCIÓN: SEDES Y ZONAS -->
+        <section id="sedes">
+            <h2>Sedes y Zonas de Operación Históricas</h2>
+            <p>Nuestra red global nos permite desplegar equipos médicos, tácticos y de investigación en menos de 24 horas a cualquier rincón del mundo donde se detecte actividad anómala.</p>
+            
+            <div class="gallery">
+                <div class="card">
+                    <img src="https://images.unsplash.com/photo-1520986606214-8b456906c813?q=80&w=800&auto=format&fit=crop" alt="Calles de Londres">
+                    <h3>Orígenes: Londres, Inglaterra</h3>
+                    <p>Ubicación de Ogre Street. Aunque previa a la fundación oficial, aquí comenzaron nuestros primeros registros sobre la amenaza de las Máscaras de Piedra (1888).</p>
+                </div>
+                <div class="card">
+                    <img src="https://images.unsplash.com/photo-1518105779142-d975f22f1b0a?q=80&w=800&auto=format&fit=crop" alt="Ruinas en México">
+                    <h3>Subdivisión México</h3>
+                    <p>Excavación y contención de reliquias antiguas. Lugar del Incidente de 1939 con especímenes en hibernación.</p>
+                </div>
+                <div class="card">
+                    <img src="https://images.unsplash.com/photo-1572252009286-268acec5ca0a?q=80&w=800&auto=format&fit=crop" alt="Pirámides de Egipto">
+                    <h3>Expedición El Cairo</h3>
+                    <p>Soporte vital y logístico de emergencia durante la crisis sobrenatural en Egipto (1989).</p>
+                </div>
+                <div class="card">
+                    <img src="https://images.unsplash.com/photo-1552832230-c0197dd311b5?q=80&w=800&auto=format&fit=crop" alt="Calles de Italia">
+                    <h3>Monitoreo Italia</h3>
+                    <p>Vigilancia de artefactos en Europa y soporte a las operaciones en Roma y Nápoles (2001).</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECCIÓN: HISTORIA Y EVENTOS -->
+        <section id="historia">
+            <h2>Registro de Incidentes Clasificados</h2>
+            <p>El siguiente registro muestra intervenciones clave a lo largo del siglo XX y XXI:</p>
+            
+            <table>
+                <tr>
+                    <th>Año</th>
+                    <th>Operación / Localización</th>
+                    <th>Estado de la Misión</th>
+                </tr>
+                <tr>
+                    <td><b>1888</b></td>
+                    <td>Incidente Joestar en Londres. Registro inicial de artefactos anómalos.</td>
+                    <td>Punto de Origen</td>
+                </tr>
+                <tr>
+                    <td><b>1910</b></td>
+                    <td>Fundación oficial por R.E.O. Speedwagon en Norteamérica.</td>
+                    <td>Completado</td>
+                </tr>
+                <tr>
+                    <td><b>1939</b></td>
+                    <td>Investigación expedicionaria en ruinas mesoamericanas (Protocolo Santana).</td>
+                    <td>Contenido</td>
+                </tr>
+                <tr>
+                    <td><b>1989</b></td>
+                    <td>Soporte a la expedición en Medio Oriente (Monitorización y equipo médico avanzado).</td>
+                    <td>Éxito con Bajas Críticas</td>
+                </tr>
+                <tr>
+                    <td><b>1999</b></td>
+                    <td>Monitoreo civil en Morioh, Japón (Investigación de actividad inusual).</td>
+                    <td>Asistencia Logística</td>
+                </tr>
+                <tr>
+                    <td><b>2011</b></td>
+                    <td>Intervención en la Prisión Green Dolphin Street, Florida.</td>
+                    <td>Clasificado Supremo</td>
+                </tr>
+            </table>
+        </section>
+
+        <!-- SECCIÓN: DIVISIONES -->
+        <section id="divisiones">
+            <h2>Nuestras Divisiones Operativas</h2>
+            <ul>
+                <li><b>Departamento de Medicina Experimental:</b> Especialistas en recuperación de traumas severos, regeneración celular avanzada y tratamiento de patologías de origen desconocido.</li>
+                <li><b>Desarrollo Tecnológico Especial:</b> Creación de armamento y vehículos especializados, tales como generadores portátiles de luz ultravioleta y submarinos de alta profundidad.</li>
+                <li><b>Fuerzas de Reconocimiento y Contención:</b> Personal altamente entrenado, operando a menudo a la sombra, encargados de aislar anomalías y transportar de forma segura material peligroso (Ej. Flechas).</li>
+                <li><b>División Canina:</b> Entrenamiento táctico de apoyo y rastreo. (En memoria de Iggy).</li>
+            </ul>
+        </section>
+
+        <!-- SECCIÓN: FORMULARIO -->
+        <section id="reporte">
+            <h2>Sistema de Reporte de Anomalías</h2>
+            <p>Si usted es personal autorizado o un civil aliado y ha presenciado un evento que requiere la atención inmediata de la Fundación SPW, llene este formulario. La conexión está encriptada.</p>
+            
+            <form action="#">
+                <fieldset>
+                    <legend>Información del Informante</legend>
+                    <label for="nombre">Nombre o Nombre Clave:</label>
+                    <input type="text" id="nombre" name="nombre" placeholder="Ej. Jean Pierre..." required>
+
+                    <label for="email">Canal de Contacto Seguro (Email):</label>
+                    <input type="email" id="email" name="email" placeholder="contacto-seguro@spw.org" required>
+                </fieldset>
+
+                <fieldset>
+                    <legend>Naturaleza del Incidente</legend>
+                    <p>Seleccione los elementos involucrados en la anomalía:</p>
+                    <input type="checkbox" id="stand" name="tipo" value="Stand">
+                    <label for="stand">Fenómeno invisible / Habilidad Psíquica (Stand)</label><br>
+                    
+                    <input type="checkbox" id="vampiro" name="tipo" value="Vampiro">
+                    <label for="vampiro">Actividad Vampírica (Sensibilidad crítica a luz UV)</label><br>
+                    
+                    <input type="checkbox" id="artefacto" name="tipo" value="Artefacto">
+                    <label for="artefacto">Artefacto antiguo (Máscaras, Flechas, Reliquias corporales)</label>
+                </fieldset>
+
+                <fieldset>
+                    <legend>Nivel de Amenaza</legend>
+                    <input type="radio" id="bajo" name="amenaza" value="Bajo">
+                    <label for="bajo"><b>Nivel 1:</b> Observación, sin riesgo inminente.</label><br>
+                    
+                    <input type="radio" id="medio" name="amenaza" value="Medio">
+                    <label for="medio"><b>Nivel 2:</b> Daño estructural o bajas civiles. Requiere equipo médico SPW.</label><br>
+
+                    <input type="radio" id="alto" name="amenaza" value="Alto" required>
+                    <label for="alto"><b>Nivel 3:</b> Amenaza global inminente. Solicitar intervención directa de la Familia Joestar.</label>
+                </fieldset>
+
+                <label for="descripcion">Descripción táctica del evento:</label>
+                <textarea id="descripcion" name="descripcion" rows="6" placeholder="Describa coordenadas, habilidades de la amenaza y estado del equipo..."></textarea>
+
+                <input type="submit" value="Transmitir Reporte Encriptado">
+            </form>
+        </section>
+
+    </div>
+
+    <footer>
+        <p>1888 - 2026 © Fundación Speedwagon. Departamento de Comunicaciones de Norteamérica.<br><i>"Respaldando el destino del linaje Joestar."</i></p>
+    </footer>
+
+</body>
+</html>
